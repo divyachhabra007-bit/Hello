@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Wedding</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+}
+
+/* Main Text */
+#mainText {
+    font-size: 40px;
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Play Music Button */
+#musicBtn {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: black;
+    color: white;
+}
+
+/* Next Button */
+#nextBtn {
+    margin-top: 20px;
+    padding: 6px 14px;
+    font-size: 14px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none; /* Initially hidden */
+}
+</style>
+</head>
+
+<body>
+
+<div id="mainText">
+    Ab toh hamari wedding hogyi hai officially 💍❤️
+</div>
+
+<button id="musicBtn">▶ Play Music</button>
+<button id="nextBtn">Next ➜</button>
+
+<audio id="bgMusic" src="damadji-angana-hai-padhare-pendujattcomse_QjB5FO38.mp3"></audio>
+
+<script>
+const musicBtn = document.getElementById("musicBtn");
+const nextBtn = document.getElementById("nextBtn");
+const music = document.getElementById("bgMusic");
+
+musicBtn.addEventListener("click", () => {
+    music.play();
+    musicBtn.style.display = "none";
+
+    // 5 second delay ke baad Next button show
+    setTimeout(() => {
+        nextBtn.style.display = "block";
+    }, 5000);
+});
+
+nextBtn.addEventListener("click", () => {
+    window.location.href = "page11.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Message</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: #e40f64;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Romantic Text */
+#loveText {
+    font-size: 28px;
+    color: black;
+    max-width: 600px;
+    line-height: 1.6;
+    animation: fadeIn 2s ease-in-out;
+    margin-bottom: 40px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Next Button */
+#nextBtn {
+    padding: 8px 16px;
+    font-size: 14px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loveText">
+    💖 meri jaan अब हमारी ज़िन्दगी का हर पल साथ में गुज़रेगा।  
+    हर खुशी, हर मुस्कान और हर सपना अब हमारा है।  
+    तुम हो तो सब कुछ है... और तुम नहीं तो कुछ भी नहीं। 💍✨
+</div>
+
+<button id="nextBtn">Next ➜</button>
+
+<script>
+document.getElementById("nextBtn").addEventListener("click", function() {
+    window.location.href = "page14.html";
+});
+</script>
+
+</body>
+</html>

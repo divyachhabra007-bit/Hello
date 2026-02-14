@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+}
+
+/* Surprise Button */
+#surpriseBtn {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Main Text */
+#message {
+    position: absolute;
+    top: 60%;   /* thoda niche kiya */
+    font-size: 10px;
+    color: black;
+    display: none;
+    animation: grow 3s forwards;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Growing Animation */
+@keyframes grow {
+    0% { font-size: 10px; opacity: 0; }
+    100% { font-size: 70px; opacity: 1; }
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 30px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* Music Button */
+#musicBtn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 18px;
+    display: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: black;
+    color: white;
+    z-index: 2;
+}
+
+/* Next Button */
+#nextBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+    display: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: red;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<button id="surpriseBtn">🎁 Surprise</button>
+
+<button id="musicBtn">▶ Play Music</button>
+
+<div id="message">HAPPY VALENTINE'S DAY 💌</div>
+
+<button id="nextBtn">Next ➜</button>
+
+<audio id="bgMusic" src="aap-ki-tarif-me-kya-kahe-128-kbps-songspkcomse_OSbdJcx6.mp3"></audio>
+
+<script>
+const surpriseBtn = document.getElementById("surpriseBtn");
+const musicBtn = document.getElementById("musicBtn");
+const message = document.getElementById("message");
+const nextBtn = document.getElementById("nextBtn");
+const music = document.getElementById("bgMusic");
+
+surpriseBtn.addEventListener("click", () => {
+    surpriseBtn.style.display = "none";
+    musicBtn.style.display = "block";
+});
+
+musicBtn.addEventListener("click", () => {
+    music.play();
+    musicBtn.style.display = "none";
+    message.style.display = "block";
+    startHearts();
+
+    // 10 sec baad Next button show
+    setTimeout(() => {
+        nextBtn.style.display = "block";
+    }, 10000);
+});
+
+nextBtn.addEventListener("click", () => {
+    window.location.href = "page7.html";
+});
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>

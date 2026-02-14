@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love World</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        width: 100vw;
+        height: 100vh;
+        background: #ffe6eb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .boom-text {
+        font-size: 42px;
+        color: #ff0044;
+        font-weight: bold;
+        animation: boom 1.2s ease-out infinite;
+    }
+
+    @keyframes boom {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.4); }
+        100% { transform: scale(1); }
+    }
+
+    .main-text {
+        margin-top: 20px;
+        font-size: 22px;
+        color: black;
+    }
+
+    .important-btn {
+        margin-top: 20px;
+        padding: 6px 14px;
+        font-size: 12px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        background: black;
+        color: white;
+    }
+
+    /* 🔥 UPDATED: normal black typewriter text */
+    .typewriter {
+        margin-top: 25px;
+        font-size: 13px;
+        color: black;
+        min-height: 35px;
+    }
+
+    .next-btn {
+        margin-top: 20px;
+        padding: 10px 30px;
+        font-size: 16px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        background: #ff3366;
+        color: white;
+        display: none;
+    }
+
+    .kiss {
+        position: absolute;
+        bottom: -20px;
+        font-size: 25px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="boom-text">💕 HELLO! 💕</div>
+
+<div class="main-text">
+    Are you ready to explore the World Of Love💌,<br>
+    <b>Mr. Sunny Singh</b>
+</div>
+
+<button class="important-btn" onclick="startTyping()">Important</button>
+
+<div class="typewriter" id="typeText"></div>
+
+<button class="next-btn" id="nextBtn" onclick="goNext()">NEXT</button>
+
+<script>
+    function createKiss() {
+        const kiss = document.createElement("div");
+        kiss.classList.add("kiss");
+        kiss.innerHTML = "😘";
+        kiss.style.left = Math.random() * 100 + "vw";
+        kiss.style.fontSize = Math.random() * 20 + 20 + "px";
+        kiss.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 6000);
+    }
+    setInterval(createKiss, 350);
+
+    const text =
+        "This website has been made by Sona with lots of love. No copyrights.";
+    let index = 0;
+
+    function startTyping() {
+        document.getElementById("typeText").innerHTML = "";
+        index = 0;
+        typeEffect();
+    }
+
+    function typeEffect() {
+        if (index < text.length) {
+            document.getElementById("typeText").innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeEffect, 50);
+        } else {
+            document.getElementById("nextBtn").style.display = "inline-block";
+        }
+    }
+
+    function goNext() {
+        window.location.href = "loveletter.html";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Calendar - February 2026</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #b30000;
+    overflow: hidden;
+}
+
+/* Floating hearts background */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: lightblue;
+    font-size: 20px;
+    animation: float 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+/* Calendar */
+.calendar {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 750px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.calendar h2 {
+    text-align: center;
+    color: #b30000;
+    margin-bottom: 20px;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days div {
+    font-weight: bold;
+    padding: 10px;
+    background: #ffe6e6;
+}
+
+/* Date cells */
+.dates div {
+    padding: 20px 10px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    position: relative;
+    min-height: 80px;
+    transition: 0.3s;
+}
+
+.dates div:hover {
+    background: #ffe6e6;
+}
+
+/* Special Feb 14 */
+.special {
+    background: #fff0f5;
+}
+
+.special .heart-bg {
+    font-size: 30px;
+    color: white;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-shadow: 0 0 0 #b30000;
+}
+
+.special .number {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    color: #b30000;
+}
+
+.special-text {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    font-size: 10px;
+    color: #b30000;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="calendar">
+    <h2>February 2026</h2>
+
+    <div class="days">
+        <div>Sun</div><div>Mon</div><div>Tue</div>
+        <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+
+    <div class="dates">
+        <!-- Week 1 -->
+        <div onclick="showLove()">1</div>
+        <div onclick="showLove()">2</div>
+        <div onclick="showLove()">3</div>
+        <div onclick="showLove()">4</div>
+        <div onclick="showLove()">5</div>
+        <div onclick="showLove()">6</div>
+        <div onclick="showLove()">7</div>
+
+        <!-- Week 2 -->
+        <div onclick="showLove()">8</div>
+        <div onclick="showLove()">9</div>
+        <div onclick="showLove()">10</div>
+        <div onclick="showLove()">11</div>
+        <div onclick="showLove()">12</div>
+        <div onclick="showLove()">13</div>
+
+        <!-- Special 14 -->
+        <div class="special" onclick="goToPage()">
+            <span class="heart-bg">❤</span>
+            <span class="number">14</span>
+            <div class="special-text">Feb 14 (special day!)</div>
+        </div>
+
+        <!-- Week 3 -->
+        <div onclick="showLove()">15</div>
+        <div onclick="showLove()">16</div>
+        <div onclick="showLove()">17</div>
+        <div onclick="showLove()">18</div>
+        <div onclick="showLove()">19</div>
+        <div onclick="showLove()">20</div>
+        <div onclick="showLove()">21</div>
+
+        <!-- Week 4 -->
+        <div onclick="showLove()">22</div>
+        <div onclick="showLove()">23</div>
+        <div onclick="showLove()">24</div>
+        <div onclick="showLove()">25</div>
+        <div onclick="showLove()">26</div>
+        <div onclick="showLove()">27</div>
+        <div onclick="showLove()">28</div>
+    </div>
+</div>
+
+<script>
+function showLove() {
+    alert("I love you ❤️");
+}
+
+function goToPage() {
+    window.location.href = "page5.html";
+}
+
+/* Generate floating hearts */
+const heartContainer = document.querySelector(".hearts");
+
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heartContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>

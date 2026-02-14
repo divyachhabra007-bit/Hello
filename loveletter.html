@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="letter_style.css">
+</head>
+<body>
+    <div class="top-instruction">
+  Click the heart on the envelope
+</div>
+<div class="top-instruction">
+  Click the heart on the envelope
+  <div class="arrow">⬇</div>
+</div>
+
+
+    <div class="container">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="letter">
+                    <div class="text">
+                        <strong>Dear Sunny,</strong>
+                        <p> Tum meri Jaan ho, I love you sooo much hameshaaa❤️♾️, Sach bolun toh tum mere liye ek blessing ho...mere jigar ka tukda...haa ha mere gulab jamun bhi toh ho🍩...Infact, mere sab kuch ho💕itni tareefe sunkr mere sar pr mat chadh jana ab😒Mujhe pata hai tum smile kr rahe ho😊, smile hi mt krte raho yaar next button bhi click karo na ab😂❤️</p>
+                    </div>
+                </div>
+            </div>
+            <div class="heart"></div>
+        </div>
+    </div>
+    <button class="next-btn" onclick="goNext()">NEXT</button>
+
+
+    <script>
+        const envelope = document.querySelector(".envelope-wrapper");
+        const heart = document.querySelector(".heart");
+        heart.addEventListener("click", ()=>{
+            envelope.classList.toggle("flap")
+        })
+    </script>
+    <script>
+  function createFloatingHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 12 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  setInterval(createFloatingHeart, 300);
+</script>
+
+<script>
+  function goNext(){
+    window.location.href = "page1.html"; 
+    // yahan apna next page ka naam daal dena
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadi Proposal</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgb(0, 0, 0);
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+}
+
+/* Main Text */
+#proposalText {
+    font-size: 50px;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    animation: pop 2s ease-in-out;
+}
+
+/* Simple Pop Animation */
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Next Button */
+#nextBtn {
+    margin-top: 40px;
+    padding: 6px 14px;
+    font-size: 14px;
+    background: rgb(216, 3, 3);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="proposalText">
+    Chalo Shadi karlete hai😘💐!!!!
+</div>
+
+<button id="nextBtn">Next ➜</button>
+
+<script>
+document.getElementById("nextBtn").addEventListener("click", function() {
+    window.location.href = "page8.html"; // yahan apna next page daal sakte ho
+});
+</script>
+
+</body>
+</html>

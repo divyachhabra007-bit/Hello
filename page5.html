@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: #b30000;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Start Screen */
+.start-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #b30000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Popup */
+.popup {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 42px;
+    font-weight: bold;
+    display: none;
+}
+
+/* Next Button */
+#nextBtn {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    font-size: 18px;
+    background: white;
+    color: #b30000;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    display: none;
+}
+
+/* Rings */
+.rings {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ring {
+    position: absolute;
+    font-size: 30px;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="start-screen" onclick="startLove()">
+    Tap to Start ❤️
+</div>
+
+<div class="rings"></div>
+
+<div class="popup" id="popupText">
+    Will you be my Valentine ❤️?
+</div>
+
+<button id="nextBtn" onclick="goNext()">Next ❤️</button>
+
+<audio id="bgMusic" loop>
+    <!-- Replace with your own song file if needed -->
+    <source src="Gehra Hua - Arijit Singh _ Armaan Khan.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function startLove() {
+    document.querySelector(".start-screen").style.display = "none";
+
+    let music = document.getElementById("bgMusic");
+    music.play();
+
+    document.getElementById("popupText").style.display = "block";
+
+    createRings();
+
+    setTimeout(function() {
+        document.getElementById("nextBtn").style.display = "inline-block";
+    }, 5000);
+}
+
+function goNext() {
+    window.location.href = "page6.html";
+}
+
+function createRings() {
+    const ringContainer = document.querySelector(".rings");
+
+    for (let i = 0; i < 25; i++) {
+        let ring = document.createElement("div");
+        ring.classList.add("ring");
+        ring.innerHTML = "💍";
+        ring.style.left = Math.random() * 100 + "vw";
+        ring.style.fontSize = (20 + Math.random() * 20) + "px";
+        ring.style.animationDuration = (5 + Math.random() * 5) + "s";
+        ringContainer.appendChild(ring);
+    }
+}
+
+</script>
+
+</body>
+</html>

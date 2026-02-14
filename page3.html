@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Love Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(255, 136, 0);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        .next-btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .next-btn:hover {
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Kaisa laga mera surprise❤️</h1>
+        <h2>Pyaare flowers hai na!! haan but meri jaan se zyada pyaare nahi hai😘💌</h2>
+        <p>chalo chalo ab aage bhi badho</p>
+
+        
+        <button class="next-btn" onclick="goToNext()">Next</button>
+    </div>
+
+    <script>
+        function goToNext() {
+            window.location.href = "page4.html";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: pink;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+}
+
+/* First Next Button */
+#startBtn {
+    padding: 10px 20px;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Play Music Button */
+#musicBtn {
+    display: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Image */
+#revealImg {
+    display: none;
+    margin-top: 30px;
+    width: 400px;
+    border: 5px solid black;
+    border-radius: 10px;
+    z-index: 2;
+    position: relative;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 60px; /* big hearts */
+    color: red;
+    animation: float 8s linear infinite;
+    z-index: 1; /* image ke peeche */
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* Final Next Button */
+#finalNext {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">Next ➜</button>
+
+<button id="musicBtn">▶ Play Music</button>
+
+<!-- YAHAN APNI IMAGE KA NAAM DAALO -->
+<img src="WhatsApp Image 2026-02-14 at 12.16.52.jpeg" id="revealImg" alt="Special Pic">
+
+<button id="finalNext">Next ➜</button>
+
+<!-- YAHAN APNA SONG LINK DAALO -->
+<audio id="bgMusic" src="main-duniya-bhula-doonga-aashiqui-320-kbps_28LnvO7h.mp3"></audio>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const musicBtn = document.getElementById("musicBtn");
+const revealImg = document.getElementById("revealImg");
+const finalNext = document.getElementById("finalNext");
+const music = document.getElementById("bgMusic");
+
+startBtn.addEventListener("click", () => {
+    startBtn.style.display = "none";
+    musicBtn.style.display = "block";
+});
+
+musicBtn.addEventListener("click", () => {
+    music.play();
+    musicBtn.style.display = "none";
+    revealImg.style.display = "block";
+    startHearts();
+
+    // 10 sec baad final next button
+    setTimeout(() => {
+        finalNext.style.display = "block";
+    }, 10000);
+});
+
+finalNext.addEventListener("click", () => {
+    window.location.href = "page13.html";
+});
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>

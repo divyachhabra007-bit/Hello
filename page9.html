@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Wedding</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: pink;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Popup Box */
+.popup {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    font-size: 40px;
+    color: black;
+    z-index: 2;
+    animation: pop 1.5s ease-in-out;
+    text-align: center;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Hearts Background */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+    z-index: 1; /* text ke peeche */
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Next Button */
+#nextBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup">
+    HAPPY WEDDING DAY! 💍❤️
+</div>
+
+<button id="nextBtn">Next ➜</button>
+
+<script>
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+}
+
+startHearts();
+
+/* 5 sec baad Next button show */
+setTimeout(() => {
+    document.getElementById("nextBtn").style.display = "block";
+}, 5000);
+
+/* Direct redirect without popup */
+document.getElementById("nextBtn").addEventListener("click", function() {
+    window.location.href = "page10.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Agreement</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Agreement Box */
+.agreement-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.agreement-box h2 {
+    text-align: center;
+}
+
+.point {
+    margin: 10px 0;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 8px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="agreement-box">
+    <h2>💍 Wedding Agreement</h2>
+
+    <div class="point"><input type="checkbox"> Daily "I Love You" bolna padega ❤️</div>
+    <div class="point"><input type="checkbox"> Har ladai me pehle sorry bolna padega 😌</div>
+    <div class="point"><input type="checkbox"> Shopping pe kabhi mana nahi karna 🛍️</div>
+    <div class="point"><input type="checkbox"> Surprise gifts dete rehna 🎁</div>
+    <div class="point"><input type="checkbox"> Late reply allowed nahi 📱</div>
+    <div class="point"><input type="checkbox"> Anniversary yaad rakhni padegi 📅</div>
+    <div class="point"><input type="checkbox"> Lifetime pyaar guarantee 💕</div>
+    <div class="point"><input type="checkbox"> Every year atleast 2 international and 1 national trip✈️</div>
+
+    <button onclick="checkAgreement()">Submit</button>
+</div>
+
+<script>
+function checkAgreement() {
+    const checkboxes = document.querySelectorAll("input[type='checkbox']");
+    let allChecked = true;
+
+    checkboxes.forEach(box => {
+        if (!box.checked) {
+            allChecked = false;
+        }
+    });
+
+    if (!allChecked) {
+        alert("To proceed further, Please agree to all the demands first 😒😂");
+    } else {
+        window.location.href = "page9.html";
+    }
+}
+</script>
+
+</body>
+</html>
